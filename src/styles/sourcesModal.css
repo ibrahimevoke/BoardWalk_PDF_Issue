@@ -5,7 +5,8 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.4); /* slightly darker to match second image */
+  background: rgba(0, 0, 0, 0.4);
+  /* slightly darker to match second image */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -21,7 +22,7 @@
   width: 90%;
   max-height: 85vh;
   overflow-y: auto;
-  box-shadow: 0 2px 14px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.2);
   font-family: Arial, sans-serif;
   position: relative;
   display: flex;
@@ -48,9 +49,9 @@
 }
 
 .meta-heading {
-    color: #666666;
-    font-size: 0.9rem;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #666666;
+  font-size: 0.9rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Content Section */
@@ -66,7 +67,8 @@
 /* Close Button - bottom right */
 .close-btn {
   align-self: flex-end;
-  background-color: #ffffff; /* Bootstrap blue */
+  background-color: #ffffff;
+  /* Bootstrap blue */
   color: #0056b3;
   border: none;
   padding: 8px 16px;
@@ -86,7 +88,8 @@
 }
 
 .bookmark-icon {
-  width: 20px; /* bigger than default */
+  width: 20px;
+  /* bigger than default */
   height: 20px;
   flex-shrink: 0;
 }
@@ -154,7 +157,7 @@
   .sources-container {
     gap: 6px;
   }
-  
+
   .source-pill {
     padding: 5px 10px;
     font-size: 0.7rem;
@@ -167,12 +170,12 @@
     margin-top: 12px;
     padding: 8px 0;
   }
-  
+
   .sources-label {
     font-size: 0.8rem;
     margin-bottom: 6px;
   }
-  
+
   .source-pill {
     padding: 4px 8px;
     font-size: 0.65rem;
@@ -289,12 +292,12 @@
   max-width: 600px;
   line-height: 1.5;
   /* color: #374151; */
-  color: #333333; 
+  color: #333333;
   font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
   /* font-family: "Courier New", Courier, monospace;  */
   border-bottom: 1px solid #5e5e64;
-  box-shadow: 0 4px 6px rgba(11, 11, 11, 0.1); 
-  white-space: pre-wrap; 
+  box-shadow: 0 4px 6px rgba(11, 11, 11, 0.1);
+  white-space: pre-wrap;
 }
 
 .source-content pre {
@@ -307,12 +310,12 @@
   font-weight: 400;
   line-height: 1.6;
   /* color: #374151; */
-  color: #000000; 
+  color: #000000;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   /* font-family: "Courier New", Courier, monospace;  */
   border-bottom: 1px solid #5e5e64;
-  box-shadow: 0 4px 6px rgba(11, 11, 11, 0.1); 
-  white-space: pre-wrap; 
+  box-shadow: 0 4px 6px rgba(11, 11, 11, 0.1);
+  white-space: pre-wrap;
 }
 
 /* Responsive modal design */
@@ -321,15 +324,15 @@
     margin: 20px;
     max-height: calc(100vh - 40px);
   }
-  
+
   .source-modal-header {
     padding: 16px 20px;
   }
-  
+
   .source-modal-header h3 {
     font-size: 1.125rem;
   }
-  
+
   .source-modal-content {
     padding: 20px;
   }
@@ -339,16 +342,16 @@
   .source-modal-overlay {
     padding: 10px;
   }
-  
+
   .source-modal {
     margin: 10px;
     max-height: calc(100vh - 20px);
   }
-  
+
   .source-modal-header {
     padding: 12px 16px;
   }
-  
+
   .source-modal-content {
     padding: 16px;
   }
@@ -399,4 +402,520 @@
   background-color: rgba(3, 102, 214, 0.1);
   padding: 2px 4px;
   border-radius: 3px;
+}
+
+/* PDF Modal Styles */
+.pdf-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  /* Higher than source modal */
+}
+
+.pdf-modal {
+  background: white;
+  border-radius: 8px;
+  width: 90vw;
+  height: 90vh;
+  max-width: 1200px;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.pdf-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #f8f9fa;
+  border-radius: 8px 8px 0 0;
+}
+
+.pdf-modal-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pdf-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.pdf-modal-close:hover {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.pdf-modal-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.pdf-modal-content iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.pdf-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-top: 1px solid #e0e0e0;
+  background-color: #f8f9fa;
+  border-radius: 0 0 8px 8px;
+  gap: 12px;
+}
+
+.pdf-modal-footer .close-btn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.pdf-modal-footer .close-btn:hover {
+  background-color: #5a6268;
+}
+
+.pdf-modal-footer .open-external-btn {
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.pdf-modal-footer .open-external-btn:hover {
+  background-color: #0056b3;
+}
+
+/* PDF Link Button Styles */
+.pdf-link-button {
+  background: none;
+  border: none;
+  color: #007bff;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.pdf-link-button:hover {
+  color: #0056b3;
+}
+
+/* SharePoint PDF Notice Styles */
+.sharepoint-pdf-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.sharepoint-icon {
+  margin-bottom: 20px;
+}
+
+.sharepoint-pdf-notice h4 {
+  margin: 0 0 16px 0;
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.sharepoint-pdf-notice p {
+  margin: 0 0 24px 0;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 500px;
+}
+
+.sharepoint-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.primary-btn {
+  background-color: #0078d4;
+  color: white;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.primary-btn:hover {
+  background-color: #106ebe;
+}
+
+.secondary-btn {
+  background-color: transparent;
+  color: #0078d4;
+  border: 2px solid #0078d4;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.secondary-btn:hover {
+  background-color: #0078d4;
+  color: white;
+}
+
+.tips-section {
+  margin: 24px 0;
+  padding: 16px;
+  background-color: #f0f8ff;
+  border-radius: 8px;
+  border-left: 4px solid #0078d4;
+  max-width: 600px;
+  text-align: left;
+}
+
+.tips-section h5 {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tips-section ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #555;
+}
+
+.tips-section li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.url-display {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border-left: 4px solid #0078d4;
+  max-width: 600px;
+}
+
+.url-display small {
+  display: block;
+  color: #666;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.url-text {
+  word-break: break-all;
+  font-family: monospace;
+  font-size: 12px;
+  color: #333;
+  background-color: white;
+  padding: 8px;
+  border-radius: 2px;
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-bottom: 8px;
+}
+
+.url-text:hover {
+  background-color: #f0f0f0;
+}
+
+.copy-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* SharePoint PDF Container */
+.sharepoint-pdf-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-embed-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-loading-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+
+.load-method-btn {
+  background-color: #e0e0e0;
+  color: #333;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.load-method-btn.active,
+.load-method-btn:hover {
+  background-color: #0078d4;
+  color: white;
+}
+
+.pdf-embed-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.pdf-load-error {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.error-content {
+  text-align: center;
+  max-width: 500px;
+  padding: 20px;
+}
+
+.error-content h4 {
+  margin: 0 0 12px 0;
+  color: #d63384;
+  font-size: 18px;
+}
+
+.error-content p {
+  margin: 0 0 20px 0;
+  color: #666;
+}
+
+.fallback-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.current-tab-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+  align-items: center;
+}
+
+.large-btn {
+  padding: 16px 24px;
+  font-size: 16px;
+  min-width: 280px;
+  text-align: center;
+}
+
+.manual-options {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.manual-options p {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.url-copy-section {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.url-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  background-color: white;
+}
+
+.url-input:focus {
+  outline: none;
+  border-color: #0078d4;
+  box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+}
+
+.copy-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  min-width: 40px;
+}
+
+.same-modal-actions {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: center;
+}
+
+.replace-content-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-size: 14px;
+}
+
+.replace-content-btn:hover {
+  background-color: #c82333;
+}
+
+/* PDF iframe container for regular PDFs */
+.pdf-iframe-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pdf-fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 20px;
+}
+
+/* Mobile responsive adjustments for SharePoint notice */
+@media (max-width: 768px) {
+  .sharepoint-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .url-display {
+    margin: 20px 10px 0 10px;
+    max-width: none;
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+
+  to {
+    opacity: 1;
+    backdrop-filter: blur(5px);
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }

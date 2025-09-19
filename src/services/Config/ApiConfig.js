@@ -10,10 +10,12 @@ const getApiConfig = () => {
   const envBotBaseUrl = import.meta.env.VITE_BOT_BASE_URL;
 
   // Fallback to hardcoded values if environment variables are not set
-  const defaultAzureUrl = "https://dev-genai-bwp-api.azurewebsites.net/api/";
-  const defaultBotUrl = "https://dev-genai-bwp-api.azurewebsites.net/api/";
+  // const defaultAzureUrl = "https://dev-genai-bwp-api.azurewebsites.net/api/";
+  // const defaultBotUrl = "https://dev-genai-bwp-api.azurewebsites.net/api/";
   // const defaultAzureUrl = "http://localhost:8000/api/";
   // const defaultBotUrl = "http://localhost:8000/api/";
+  const defaultAzureUrl = "http://localhost:9090/api/";
+  const defaultBotUrl = "http://localhost:9090/api/";
 
   return {
     // Primary API base URL (for streaming and query endpoints)
@@ -30,6 +32,7 @@ const getApiConfig = () => {
       GET_ALL_SESSIONS: "/get_all_sessions",
       GET_SESSION: "/get_session",
       DELETE_SESSION: "/delete_session",
+      PDF_PROXY: "/proxy-pdf", // Add this new endpoint
     },
   };
 };
@@ -50,7 +53,27 @@ export const getApiUrl = (endpoint) => {
   });
   return fullUrl;
 };
+// Helper function to get SharePoint PDF proxy URL using your existing Graph API service
+export const getSharePointPdfUrl = (originalUrl) => {
+  const baseUrl = API_CONFIG.BASE_API_URL.replace(/\/$/, "");
 
+  // Properly encode the SharePoint URL
+  const encodedUrl = encodeURIComponent(originalUrl);
+
+  const proxyUrl = `${baseUrl}/sharepoint/pdf?file_path=${encodedUrl}`;
+
+  return proxyUrl;
+};
+// Alternative helper that matches your backend exactly
+export const getSharePointPdfUrlV2 = (originalUrl) => {
+  const baseUrl = API_CONFIG.BASE_API_URL.replace(/\/$/, "");
+  const params = new URLSearchParams({
+    file_path: originalUrl,
+  });
+  // Make sure the endpoint matches your FastAPI route
+  const proxyUrl = `${baseUrl}/api/sharepoint/pdf?${params.toString()}`;
+  return proxyUrl;
+};
 // Helper function to get bot URL for an endpoint
 export const getBotUrl = (endpoint) => {
   const baseUrl = API_CONFIG.BOT_BASE_URL.replace(/\/$/, ""); // Remove trailing slash
